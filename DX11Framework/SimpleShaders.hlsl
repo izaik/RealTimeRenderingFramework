@@ -55,9 +55,10 @@ VS_Out VS_main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TexCoo
 
 float4 PS_main(VS_Out input) : SV_TARGET
 {
-    //get color from texture
+    //get values from textures
     float4 texColor = diffuseTex.Sample(anisotropicSampler, input.texCoord);
     float4 texNormal = normalTex.Sample(anisotropicSampler, input.texCoord);
+    float4 texSpecular = specularTex.Sample(anisotropicSampler, input.texCoord);
     
     //convert from range 0 - 1 to -1 to 1
     float3 normal = texNormal.xyz * 2 - 1;
@@ -73,8 +74,6 @@ float4 PS_main(VS_Out input) : SV_TARGET
     float diffuseAmount = max(dot(normal.xyz, lightDir), 0.0);
     float4 diffuse = potentialDiffuse * diffuseAmount;
     
-    //get specular from texture
-    float4 texSpecular = specularTex.Sample(anisotropicSampler, input.texCoord);
     //specular lighting
     float3 camDir = normalize(camPos - input.worldPos.xyz);
     float3 reflectDir = reflect(-lightDir, normal.xyz);
