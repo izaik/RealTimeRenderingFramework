@@ -9,6 +9,6 @@ private:
 	std::unordered_map<int, Component> components;
 
 public:
-	template<typename T = Component, typename... TArgs>
-	void AddComponent(T);
+	void AddComponent(Component component);
+	void RemoveComponent(Component component);
 };
