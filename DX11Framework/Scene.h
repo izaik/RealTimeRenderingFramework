@@ -10,6 +10,8 @@ using json = nlohmann::json;
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
 
+
+// TODO: for an ECS the scene object could hold the arrays for entities, components, and systems within it and manage it
 class Scene {
 public:
 	std::unique_ptr<Node> SceneRoot = nullptr;
