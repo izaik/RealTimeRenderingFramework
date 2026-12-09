@@ -1,0 +1,418 @@
+commit a95b74431c858be6c5b2ba5b8b541bcfc41b03cc
+Author: izeik <isaac.21@live.co.uk>
+Date:   Thu Nov 12 15:11:50 2026 +0000
+
+    loading normal maps and converting from tangent space now works as expected + minor fixes to several classes
+
+commit 2edd17afc369e8a85923c8c2c9659bd8192f2b8c
+Author: izeik <isaac.21@live.co.uk>
+Date:   Thu Nov 12 12:23:37 2026 +0000
+
+    removed bitangent logic from objloader, this can be calculated later in the shader with the tangent and the normal, so it was just wasting vertex buffer space
+
+commit 32837b2bb5e2cb4059fa9c43daf52f68f410d4e7
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Nov 11 16:07:28 2026 +0000
+
+    added new textures and updated objloader and structures with new logic for calculating tangent and bitangent vectors
+
+commit f49218cf98b6616e568d21b6fe3396978b51cf3e
+Author: izeik <isaac.21@live.co.uk>
+Date:   Tue Nov 10 16:49:11 2026 +0000
+
+    added new nebula skybox cubemap along with credits
+
+commit fc9e469e14b43a2f32af9821c4f8d437e1954492
+Author: izeik <isaac.21@live.co.uk>
+Date:   Tue Nov 10 16:20:09 2026 +0000
+
+    fixed skybox rendering upside down
+
+commit f0c69c6f77a8da7e2cf1f1f79183995fed75b1e0
+Author: izeik <isaac.21@live.co.uk>
+Date:   Tue Nov 10 16:15:58 2026 +0000
+
+    added skybox rendering and loading from config
+
+commit 28ed68ad1a6fd96afc47ab4ad9828db2f0493fed
+Author: izeik <isaac.21@live.co.uk>
+Date:   Tue Nov 10 13:08:56 2026 +0000
+
+    added lightnodes and loading them from scene json
+
+commit 8a5805132f5f0cae6fcc6d7f63b5dec9d5224246
+Merge: d8a325a 9fe3b67
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 22:18:16 2026 +0000
+
+    removed old material code and added shininess attribute to geometry nodes
+
+commit d8a325a4fe6c2aa01e48f92ba217e69c9cd32ab9
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 21:32:33 2026 +0000
+
+    added mouse look for camera using rawinput
+
+commit 9fe3b67eb856b6d6b2ff52900404f531d2f7ba31
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 21:32:33 2026 +0000
+
+    added mouse look for camera using rawinput
+
+commit c93ee4390998a4748b5049afd998932053a21825
+Merge: 0dcf413 e5267d2
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 19:57:41 2026 +0000
+
+    Merge branch 'main' of https://github.com/izaik/RealTimeRenderingFramework
+
+commit 0dcf41340ded3d741eed062c9c0d05f894690d19
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 19:55:14 2026 +0000
+
+    removed unused variables and commented out code
+
+commit e5267d279e783c9f141bdd1238aaa81287da8a05
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 19:55:14 2026 +0000
+
+    removed an unused variable
+
+commit 4b88d065eb304e21516355249cd11c89b1ff79f9
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 19:54:08 2026 +0000
+
+    refactored input logic to new class UserInput
+
+commit caa5e3ff148dd5e3e35090cb6554a836bb505b72
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 9 18:58:04 2026 +0000
+
+    camera class now allows movement using wasd
+
+commit 353b7823e28e40975ea7a5708e3b6c5c5ddacb67
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sun Nov 8 16:51:05 2026 +0000
+
+    added more logic for camera class
+
+commit 70bf0a18791e5ab79c6ce16d6c2c98203cd29360
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Nov 6 17:42:43 2026 +0000
+
+    started to create camera class
+
+commit d3b94704744e1be96245fa18c897ad23c4a827a8
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Nov 6 17:33:47 2026 +0000
+
+    fixed issue with loading rotation behavior from json, moved some headers around to try to resolve error: (did not work)
+
+commit aaf346d63bd85ed88ba77a32eea0b2184b62f5e9
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Nov 6 16:46:56 2026 +0000
+
+    continuous rotation now works properly per node + cleaned use of simplecount parameter from several methods where it was unneeded
+
+commit fb03f1108937ac045906a55e873f7f98d3cccac6
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Nov 5 14:49:48 2026 +0000
+
+    reading continuous rotation from file does not work currently
+
+commit 8d729ad3cd1a48f561ceab6cf844afbdd2ac1966
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Nov 5 13:44:47 2026 +0000
+
+    the issue was that resource manager was not correctly linked to each loaded object, the scene is drawn properly now
+
+commit 2bc89469e92b8bb29c8adfc581188cd186e36745
+Author: izeik <isaac.21@live.co.uk>
+Date:   Thu Nov 5 12:01:41 2026 +0000
+
+    Fixed issues with json parsing and started to use it in main rendering loop, doesn't render properly at the moment, may be because resource manager is not implemented yet
+
+commit b18dfc7fd26264ef9e0c7dee54e40496371e9a04
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Nov 4 19:34:56 2026 +0000
+
+    added json loading logic to recursively get all nodes and create object for them, attaching them to the appropriate parent
+
+commit 0543bcbf9f0bd70099e29ec219c0196b4169d05a
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Nov 3 14:32:13 2026 +0000
+
+    Added method to scene for updating transforms of object from json and changed storing the resources in the cache to hashed strings
+
+commit e080b41faf1e4bae8cb052ed05c4625c512ee553
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Nov 3 11:50:12 2026 +0000
+
+    Changed node class to use ResourceManager and Resources properly, started to implent loading a scene from a json
+
+commit 810944e452efe8ab60c90466a6d1be658cfbcde7
+Author: izeik <isaac.21@live.co.uk>
+Date:   Mon Nov 2 22:26:34 2026 +0000
+
+    Added CacheResouce method that returns a pointer to resourcemanagers map of resources
+
+commit 7bb1fcd71d2e52b6c13ea939b221b39c4090e661
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sun Nov 1 22:37:46 2026 +0000
+
+    renamed meshdata object m to mesh (clearly very important change)
+
+commit 7e2b9bf44f1187e0e8f2807215606cc3d8dfc156
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sun Nov 1 17:18:34 2026 +0000
+
+    Added ResourceManager class, this will create a map of Resource objects and hand out references to them to nodes.
+
+commit 47bfe04b483746c6d82571f3fd7957b16e1879f8
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sun Nov 1 16:28:46 2026 +0000
+
+    Created a resource class to contain loaded data like meshes and textures
+
+commit 2304cc54930ecc835a64002146d0445a7a760fae
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 19:20:10 2026 +0000
+
+    model of earth and moon orbit of sun made to test scenegraph and matrix concatenation NOTE: this test was generated by asking gemini to create a test case
+
+commit e84d769141a0a80a0430ea0893fadae1fe68d531
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 19:17:01 2026 +0000
+
+    Sceneroot node is now unique_ptr and scene is instantiated without = new Scene
+
+commit 332938daf10550a0ff5229c1e58bb185af2678a4
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 19:16:05 2026 +0000
+
+    Changed node to use XMMATRIX AND XMFLOAT4X4 properly
+
+commit 03d7512fd9b96b5272489f54e9579fb8d95ff7df
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 16:21:12 2026 +0000
+
+    made Sceneroot start as nullptr and added missing UpdateWorldMatrix on calling DrawScene
+
+commit 14c978ed9c655f18c07ee19496225534c553858b
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 15:33:38 2026 +0000
+
+    Rendercontext pointers initialise to nullptrs now
+
+commit 26c83e23bfe65eea88faf566e370b9c874cdbbda
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 15:19:02 2026 +0000
+
+    Updated DX11 framework to use Scene and RenderContext properly
+
+commit 30eeef4326a0fc6b5a212e76f3ba78db29368469
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 15:18:01 2026 +0000
+
+    Changed scene to no longer contain context and device, they weren't needed
+
+commit bcfa5e7f0f939f1657a5c1516f2a3894c112b64c
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 14:43:45 2026 +0000
+
+    Added rendercontext structure to hold commonly used info for drawing nodes
+
+commit 039393256105ce7a3dbc412bfc01f850523062f2
+Author: izeik <isaac.21@live.co.uk>
+Date:   Sat Oct 31 13:30:29 2026 +0000
+
+    Added scene class, this will hold sceneroot node and eventually load scenes from file
+
+commit 8e334e38fa8d1229742d9103a914eba12be27d92
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Oct 30 16:53:56 2026 +0000
+
+    Changed from setParent to addchild so parent node has ownership over pointers to child nodes, also cleaned up linker error with ddstextureloader
+
+commit f41503493d5e6c557775dcc0479267d3f628b48e
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Oct 30 14:18:43 2026 +0000
+
+    Added methods to set parent node and recursively update the world matrices of child nodes to Node class
+
+commit 26733cb94870ed445d2ede95d9663d0960788a4c
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 29 14:47:09 2026 +0000
+
+    following different approach for the scenegraph, game object is now node class and have begun to implement
+
+commit c1115d94f18b485a0f229e55759ebeb67d5df552
+Merge: a509649 df19f6d
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 29 13:24:47 2026 +0000
+
+    Merge branch 'main' of https://github.com/izaik/RealTimeRenderingFramework
+
+commit a5096491eed1337f52c8345222176b449bda3d93
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 29 13:20:12 2026 +0000
+
+    Cleanup unused code
+
+commit df19f6d4b07360e4e71c2b06f1b687c919acb385
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 29 12:51:04 2026 +0000
+
+    added logic for the scenegraph, but it is crashing due to an issue with the pointer used
+
+commit 55695fa0ddb42d48290508bd6e58da36047c96a0
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 29 11:03:59 2026 +0000
+
+    Added transform to structures.h, this will replace the world matrix in the gameobject class and eventually account for whatever transformations are needed for an object in the scenegraph
+
+commit d9a79ff844e8d3bf6fb30911d0fe8cd2936a8382
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 27 14:12:25 2026 +0000
+
+    moved logic for setting textures to game object class
+
+commit 41e74489db3ba91394305896eae8308989a6f9c0
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 27 12:46:04 2026 +0000
+
+    Refactored draw and update code to GameObject properly, calling draw now references the constant buffer and other resources correcly
+
+commit 3573e679752ac16bad443a0eb09628fd01fc26f5
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 27 11:50:09 2026 +0000
+
+    started debugging why a loaded game object does not appear on the screen, the issue is with the draw and update methods in the class, starting to fix
+
+commit cb2b432665c5f7964523fe8d3947a2ac7ab85c2c
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 22 14:51:52 2026 +0100
+
+    added methods to gameobject class and refactored code to account, doesn't draw object properly yet
+
+commit 0a33a7069f0fe6fd1daa99ea64306560e07a821f
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 20 14:36:40 2026 +0100
+
+    began making gameobject class
+
+commit c0bdeebdd2cf8ca3838aca347eea968452359c00
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 20 13:58:08 2026 +0100
+
+    Added loading from light config jsons
+
+commit df0f7a8df7245355e7f131344da7080ca9ca6d22
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 20 12:15:49 2026 +0100
+
+    move objloader so it can see structures.h
+
+commit 6abda23f40990a5592cbff56d68cb1dcca91b2fb
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 20 11:50:04 2026 +0100
+
+    added code to load models but was having issues with objloader
+
+commit 24b7f16d15e7aa17b282b1cfd786fff576db7a63
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 20 10:39:35 2026 +0100
+
+    implemented loading diffuse and specular textures
+
+commit 028874328eed866bbfdbee8cfe0b314a74be01b0
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 15 14:46:04 2026 +0100
+
+    Added ddstextureloader class as start of session task 3
+
+commit 54081b79d3f3ea22ba37726a15717e29bf51250c
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Thu Oct 15 14:35:55 2026 +0100
+
+    Added loading diffuse textures
+
+commit fcea2c0d016e84fb2050bd39be667465e32bfc1b
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Oct 14 18:46:34 2026 +0100
+
+    added some comments and slightly reorganised code in pixel shader
+
+commit 945118d4a9b4964af47edf347d7b1c66d23efddc
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Oct 14 18:42:06 2026 +0100
+
+    specular now working :) i wasn't passing the worldposition to the vertex shader output properly
+
+commit 9c694081f2d0dc9263b883040b593330c286ac4c
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Oct 14 18:04:31 2026 +0100
+
+    redid diffuse and ambient lighting but specular still does not work.
+
+commit 9988e2cc4dcd9b72f352ea43e5cf4256270b2d02
+Author: izeik <isaac.21@live.co.uk>
+Date:   Wed Oct 14 09:01:02 2026 +0100
+
+    fixed? ambient light
+
+commit bcde4e0aaf1d68c6b95ecb334e85f769af2d1e79
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 13 14:39:17 2026 +0100
+
+    added diffuse and ambient phong lighting
+
+commit 71f5e6130b6860ab807c3d56718125c3d0ec0f99
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 13 11:52:30 2026 +0100
+
+    added normals to vertices
+
+commit 00c90d99296830cf7fa1b3d97498fccb3b830cce
+Author: izeik <isaac.21@live.co.uk>
+Date:   Fri Oct 9 10:46:21 2026 +0100
+
+    Tested modifying the vertex and pixel shaders. Changin color based on world position or translating the shape over time.
+
+commit 2a08ce5e797e016a6a5ab39b84600ac9295e2e2f
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Oct 6 11:42:07 2026 +0100
+
+    added multiple cube and made them orbit eachother like the sun, earth and moon
+
+commit 229674f1dacbcc52007bc42902bf041ff07275ac
+Author: izaik <isaac.21@live.co.uk>
+Date:   Thu Oct 1 14:45:57 2026 +0100
+
+    Cube rotates by X and Y axis now to show its 3Dness
+
+commit 0a7bc5a2e12dea368ec5a89a4b430bec64305e7a
+Author: izaik <isaac.21@live.co.uk>
+Date:   Thu Oct 1 14:35:07 2026 +0100
+
+    Renders a cube now
+
+commit 7fc3337154e9887709b9c9aa19c2269dc5fdedb3
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Sep 29 12:44:54 2026 +0100
+
+    Can now switch to wireframe with tab key
+    Can use arrow keys to rotate square
+    GUI should reflect degrees rotated
+
+commit ae2331a2184ff3fdf04ab6a332e75a52bc013d3e
+Author: Isaac BEECH <b015233k@student.staffs.ac.uk>
+Date:   Tue Sep 29 12:15:17 2026 +0100
+
+    Initial Files
+
+commit 79ae3635623d60fdcda612950169f305e960b7ee
+Author: James Banton <james.banton@staffs.ac.uk>
+Date:   Wed Sep 16 16:21:10 2026 +0100
+
+    gitignore and initial project files added

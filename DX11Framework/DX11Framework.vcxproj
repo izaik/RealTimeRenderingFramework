@@ -188,7 +188,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
-    <ClInclude Include="Component.h" />
     <ClInclude Include="DX11Framework.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Resource.h" />
