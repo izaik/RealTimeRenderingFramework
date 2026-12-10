@@ -1,6 +1,7 @@
 #pragma once
 
 #include <wrl.h>
+#include <typeindex>
 #include "nlohmann/json.hpp"
 using json = nlohmann::json;
 #include "Node.h"
@@ -9,6 +10,7 @@ using json = nlohmann::json;
 
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
+using namespace std;
 
 
 // TODO: for an ECS the scene object could hold the arrays for entities, components, and systems within it and manage it

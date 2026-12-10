@@ -1,14 +1,10 @@
 #pragma once
-#include <stdint.h>
-#include <unordered_map>
-#include "Component.h"
+#include <cstdint>
+#include "Scene.h"
 
-class Entity {
-private:
-	unsigned int ID;
-	std::unordered_map<int, Component> components;
+struct Entity {
+	std::uint32_t index;
+	std::uint32_t generation;
 
-public:
-	void AddComponent(Component component);
-	void RemoveComponent(Component component);
+	bool operator==(const Entity&) const = default; //tell compiler how to handle == for custom struct
 };
