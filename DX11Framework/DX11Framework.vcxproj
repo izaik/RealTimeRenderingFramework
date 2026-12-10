@@ -191,7 +191,7 @@
     <ClInclude Include="Component.h" />
     <ClInclude Include="DX11Framework.h" />
     <ClInclude Include="Entity.h" />
-    <ClInclude Include="IComponentPool.h" />
+    <ClInclude Include="ECS.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="include\DDSTextureLoader\DDSTextureLoader.h" />
