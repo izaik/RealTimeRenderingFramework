@@ -209,6 +209,7 @@
     <ClInclude Include="Structures.h" />
     <ClInclude Include="UserInput.h" />
     <ClInclude Include="Util.h" />
+    <ClInclude Include="Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="Skybox.hlsl">
