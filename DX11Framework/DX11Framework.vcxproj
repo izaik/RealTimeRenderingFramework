@@ -171,6 +171,7 @@
     <ClCompile Include="OBJLoader.cpp" />
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="Timer.cpp" />
     <ClCompile Include="UserInput.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -189,6 +190,7 @@
   <ItemGroup>
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Component.h" />
+    <ClInclude Include="Debug.h" />
     <ClInclude Include="DX11Framework.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="ECS.h" />
@@ -207,6 +209,7 @@
     <ClInclude Include="ScanCode.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Structures.h" />
+    <ClInclude Include="Timer.h" />
     <ClInclude Include="UserInput.h" />
     <ClInclude Include="Util.h" />
     <ClInclude Include="Vector3D.h" />

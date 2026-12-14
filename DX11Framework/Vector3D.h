@@ -25,7 +25,7 @@ Vector3D Normalise(Vector3D a) {
 	float yNormal = a.y / mag;
 	float zNormal = a.z / mag;
 
-	Vector3D vec = Vector3D(xNormal, yNormal, zNormal);
+	Vector3D vec = Vector3D{ xNormal, yNormal, zNormal };
 	return vec;
 }
 
@@ -43,14 +43,16 @@ float Angle(Vector3D a, Vector3D b) {
 	float magA = Magnitude(a);
 	float magB = Magnitude(b);
 
-	float final = acos(dotProduct / magA * magB); //acos returns radians
+	float final = acos(dotProduct / (magA * magB)); //acos returns radians
 
 	return final;
 }
 
 Vector3D Cross(Vector3D a, Vector3D b) {
-	float magA = Magnitude(a);
-	float magB = Magnitude(b);
+	float crossX = a.y * b.z - a.z * b.y;
+	float crossY = a.z * b.x - a.x * b.z;
+	float crossZ = a.x * b.y - a.y * b.x;
 
-	float finalX = 
+	Vector3D vec = Vector3D{ crossX, crossY, crossZ };
+	return vec;
 }

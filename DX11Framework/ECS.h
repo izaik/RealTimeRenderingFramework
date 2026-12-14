@@ -29,12 +29,12 @@ private:
 	static constexpr std::size_t INVALID_INDEX = static_cast<std::size_t>(-1);
 
 public:
-	bool has(EntityIndex entity) const {
+	bool Has(EntityIndex entity) const {
 		return entity < entityToDense.size() && entityToDense[entity] != INVALID_INDEX;
 	}
 
-	T& add(EntityIndex entity, T component) {
-		if (has(entity)) {
+	T& Add(EntityIndex entity, T component) {
+		if (Has(entity)) {
 			return denseData[entityToDense[entity]];
 		}
 
@@ -51,13 +51,13 @@ public:
 		return denseData.back();
 	}
 
-	T& get(EntityIndex entity) {
-		assert(has(entity) && "Entity does not have this component");
+	T& Get(EntityIndex entity) {
+		assert(Has(entity) && "Entity does not have this component");
 		return denseData[entityToDense[entity]];
 	}
 
 	void RemoveEntity(EntityIndex entity) override {
-		if (!has(entity)) return;
+		if (!Has(entity)) return;
 
 		// swap and pop to keep denseComponents tightly packed
 		std::size_t indexToRemove = entityToDense[entity];
