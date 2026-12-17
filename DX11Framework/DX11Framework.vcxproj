@@ -209,6 +209,7 @@
     <ClInclude Include="ScanCode.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Structures.h" />
+    <ClInclude Include="System.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="UserInput.h" />
     <ClInclude Include="Util.h" />
