@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <vector>
 #include <cassert>
+#include <typeinfo>
 
 using EntityIndex = std::uint32_t; //make sure this is same type as id in Entity.h
 

@@ -7,6 +7,7 @@ using json = nlohmann::json;
 #include "Node.h"
 #include "Structures.h"
 #include "ResourceManager.h"
+#include "ECS.h"
 
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
@@ -18,6 +19,8 @@ class Scene {
 public:
 	std::unique_ptr<Node> SceneRoot = nullptr;
 	SkyboxNode* SceneSkybox = nullptr;
+
+	std::vector<std::unique_ptr<IComponentPool>> SceneComponentPools; // contains all component pools 
 
 	Scene();
 	virtual ~Scene() = default;
