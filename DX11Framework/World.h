@@ -1,22 +1,30 @@
 #pragma once
 #include <cstdint>
 #include <memory>
+#include <vector>
 #include "Entity.h"
 #include "Component.h"
 #include "ECS.h"
 
 class World {
 private:
-	std::vector<Entity> Entities;
-	std::vector<std::unique_ptr<IComponentPool>> ComponentPools;
+	std::vector<Entity> entities;
+	EntityAllocator entityAllocator;
+	std::vector<std::unique_ptr<IComponentPool>> componentPools;
 	// TODO: store vector for systems too
 public:
 	World();
 
 	// Entities
-	void SpawnEntity(); // Get an available entity index from the allocator's list of free indexes
-	void DespawnEntity(Entity e); // Set alive to false and increment generation number
-	bool GetAlive(Entity e); // Check if entity is alive
+	// Get an available entity index from the allocator's list of free indexes
+	void SpawnEntity() {
+		Entity e = entityAllocator.Allocate();
+		entities.emplace_back(e);
+	}; 
+	// Set alive to false and increment generation number
+	void DespawnEntity(Entity e);
+	// Check if entity is alive
+	bool GetAlive(Entity e); 
 
 	// Components
 	template<typename T>

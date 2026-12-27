@@ -6,7 +6,7 @@
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
 
-struct TransformComponent {
+struct PositionComponent {
 	float x = 0.0f;
 	float y = 0.0f;
 	float z = 0.0f;
