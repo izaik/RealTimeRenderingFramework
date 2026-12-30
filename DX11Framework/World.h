@@ -4,7 +4,7 @@
 #include <vector>
 #include "Entity.h"
 #include "Component.h"
-#include "ECS.h"
+#include "ComponentPool.h"
 
 class World {
 private:
@@ -12,8 +12,6 @@ private:
 	std::vector<std::unique_ptr<IComponentPool>> componentPools;
 	// TODO: store vector for systems too
 public:
-	World();
-
 	// Entities
 	// Get an available entity index from the allocator's list of free indexes
 	void SpawnEntity() {
@@ -23,12 +21,14 @@ public:
 	void DespawnEntity(Entity e) {
 		if (!entityAllocator.IsAlive(e)) { return; }
 
-		// TODO: Cleanup components
+		// Cleanup components
+		for (const auto& pool : componentPools) {
+			if (pool) {
+				pool->RemoveEntity(e.index);
+			}
+		}
+
 		entityAllocator.Free(e);
-	}
-	
-	bool GetAlive(Entity e) {
-		return entityAllocator.IsAlive(e);
 	}
 
 	// Components
