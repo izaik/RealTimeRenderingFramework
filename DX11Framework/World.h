@@ -8,7 +8,6 @@
 
 class World {
 private:
-	std::vector<Entity> entities;
 	EntityAllocator entityAllocator;
 	std::vector<std::unique_ptr<IComponentPool>> componentPools;
 	// TODO: store vector for systems too
@@ -18,13 +17,19 @@ public:
 	// Entities
 	// Get an available entity index from the allocator's list of free indexes
 	void SpawnEntity() {
-		Entity e = entityAllocator.Allocate();
-		entities.emplace_back(e);
-	}; 
-	// Set alive to false and increment generation number
-	void DespawnEntity(Entity e);
-	// Check if entity is alive
-	bool GetAlive(Entity e); 
+		entityAllocator.Allocate();
+	}
+	// Use allocator free method and remove components
+	void DespawnEntity(Entity e) {
+		if (!entityAllocator.IsAlive(e)) { return; }
+
+		// TODO: Cleanup components
+		entityAllocator.Free(e);
+	}
+	
+	bool GetAlive(Entity e) {
+		return entityAllocator.IsAlive(e);
+	}
 
 	// Components
 	template<typename T>
